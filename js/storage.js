@@ -163,7 +163,7 @@ const DEFAULT_PRODUCTS = [
     id: "banner-lona",
     name: "Banners & Lonas em Alta Resolução",
     category: "banners",
-    categoryLabel: "Banners & Fachadas",
+    categoryLabel: "Banners & Lonas",
     badge: "Pronto para Pendurar",
     badgeType: "accent",
     description: "Lona 440g anti-reflexo com impressão digital fotográfica e acabamento completo com madeira, ponteiras e cordinha.",
@@ -577,9 +577,9 @@ class StorageManager {
       let updated = false;
       storedProducts = storedProducts.map(p => {
         const match = DEFAULT_PRODUCTS.find(dp => dp.id === p.id || (dp.id === 'talao-recibo' && p.id === 'talão-recibo'));
-        if (match && (p.image.includes('unsplash.com') || p.id === 'talão-recibo')) {
+        if (match && (p.image.includes('unsplash.com') || p.id === 'talão-recibo' || p.categoryLabel === 'Banners & Fachadas')) {
           updated = true;
-          return { ...p, id: match.id, image: match.image };
+          return { ...p, id: match.id, image: match.image, categoryLabel: match.categoryLabel };
         }
         return p;
       });
