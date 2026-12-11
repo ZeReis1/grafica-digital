@@ -2,16 +2,16 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#FF5E00">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F6F2">
   <title>Sul Design Drive • Nuvem de Arquivos dos Sócios</title>
   <meta name="description" content="Nuvem de arquivos compartilhada estilo Google Drive para fazer upload de artes, PDFs e fotos e baixar instantaneamente no PC de produção da Sul Design.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,21 +19,26 @@
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
           colors: {
             brand: {
-              50: '#fff7ed',
-              100: '#ffedd5',
-              200: '#fed7aa',
-              500: '#f97316',
-              600: '#ea580c',
-              700: '#c2410c',
-              900: '#7c2d12'
+              50: '#fff5ef',
+              100: '#ffe7d9',
+              200: '#ffd4bc',
+              500: '#ff5500',
+              600: '#e04800',
+              700: '#b83900',
+              900: '#7a2500'
             },
             sul: {
-              orange: '#FF5E00',
-              deep: '#E04F00',
-              light: '#FFF4EC',
-              dark: '#18181B'
+              orange: '#FF5500',
+              deep: '#E04800',
+              light: '#FFF3EC',
+              dark: '#111113'
             }
           }
         }
@@ -45,7 +50,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Estilos Gerais & Google Drive -->
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=3.0">
 </head>
 <body class="bg-stone-100 text-stone-900 antialiased min-h-screen flex flex-col">
 

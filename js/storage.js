@@ -1473,6 +1473,7 @@ class CloudSyncManager {
   }
 
   renderHeaderBadge() {
+    if (document.body && document.body.dataset.hideCloudBadge === 'true') return;
     if (document.getElementById('cloudSyncBadgeBtn')) return;
 
     let container = document.getElementById('cloudSyncSlot');
