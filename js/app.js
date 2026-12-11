@@ -226,7 +226,7 @@ class GraphicShopApp {
     if (emptyState) emptyState.classList.add('hidden');
 
     container.innerHTML = products
-      .map((product) => {
+      .map((product, idx) => {
         const badgeClass =
           product.badgeType === 'hot'
             ? 'badge-hot'
@@ -235,59 +235,63 @@ class GraphicShopApp {
             : 'badge-neutral';
 
         const minPriceFormatted = Number(product.basePrice).toFixed(2).replace('.', ',');
+        const imgPriorityAttrs =
+          idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
 
         return `
-          <article class="product-card group" onclick="app.openCalculator('${product.id}')">
-            <div class="product-img-wrapper">
-              <img
-                src="${product.image}"
-                alt="${product.name}"
-                width="400"
-                height="300"
-                loading="lazy"
-                decoding="async"
-              >
-              ${product.badge ? `<span class="absolute top-3 left-3 ${badgeClass}">${product.badge}</span>` : ''}
-            </div>
-
-            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="text-[11px] font-bold text-brand-600 uppercase tracking-wider truncate">
-                    ${product.categoryLabel}
-                  </span>
-                  <span class="text-[11px] font-semibold text-zinc-400 shrink-0">
-                    ${product.turnaround}
-                  </span>
-                </div>
-                <h3 class="font-display font-bold text-zinc-950 text-[1.02rem] leading-snug mb-1.5 group-hover:text-brand-600 transition-colors">
-                  ${product.name}
-                </h3>
-                <p class="text-xs text-zinc-500 line-clamp-2 leading-relaxed">
-                  ${product.description}
-                </p>
-              </div>
-
-              <div class="pt-3 border-t border-stone-100 flex items-end justify-between gap-2">
-                <div>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block leading-none mb-1">A partir de</span>
-                  <div class="flex items-baseline gap-0.5 tabular-nums">
-                    <span class="text-xs font-bold text-zinc-500">R$</span>
-                    <span class="font-display text-xl font-extrabold text-zinc-950 leading-none">${minPriceFormatted}</span>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onclick="event.stopPropagation(); app.openCalculator('${product.id}')"
-                  class="px-3.5 h-10 rounded-xl bg-zinc-950 group-hover:bg-brand-500 text-white font-bold text-xs transition inline-flex items-center gap-1.5 shrink-0"
+          <div class="product-card-slot">
+            <article class="product-card group" onclick="app.openCalculator('${product.id}')">
+              <div class="product-img-wrapper">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  width="400"
+                  height="300"
+                  ${imgPriorityAttrs}
+                  decoding="async"
                 >
-                  <span>Simular</span>
-                  <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                </button>
+                ${product.badge ? `<span class="absolute top-2 left-2 sm:top-3 sm:left-3 ${badgeClass}">${product.badge}</span>` : ''}
               </div>
-            </div>
-          </article>
+
+              <div class="product-card-body">
+                <div>
+                  <div class="flex items-center justify-between gap-1.5 mb-1">
+                    <span class="text-[10px] sm:text-[11px] font-bold text-brand-600 uppercase tracking-wider truncate">
+                      ${product.categoryLabel}
+                    </span>
+                    <span class="product-card-turnaround text-[11px] font-semibold text-zinc-400 shrink-0">
+                      ${product.turnaround}
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-zinc-950 text-[0.875rem] sm:text-[1.02rem] leading-snug group-hover:text-brand-600 transition-colors">
+                    ${product.name}
+                  </h3>
+                  <p class="product-card-desc text-xs text-zinc-500 mt-1.5 leading-relaxed">
+                    ${product.description}
+                  </p>
+                </div>
+
+                <div class="product-card-footer">
+                  <div>
+                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-400 block leading-none mb-1">A partir de</span>
+                    <div class="flex items-baseline gap-0.5 tabular-nums">
+                      <span class="text-[11px] font-bold text-zinc-500">R$</span>
+                      <span class="font-display text-lg sm:text-xl font-extrabold text-zinc-950 leading-none">${minPriceFormatted}</span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); app.openCalculator('${product.id}')"
+                    class="product-card-cta"
+                  >
+                    <span>Simular</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
         `;
       })
       .join('');
@@ -694,14 +698,31 @@ class GraphicShopApp {
   updateCartBadges() {
     const cart = window.storage.getCart();
     const count = cart.length;
+    const total = cart.reduce((acc, item) => acc + (Number(item.total) || 0), 0);
 
-    ['cartBadge', 'navCartBadge'].forEach((id) => {
-      const badge = document.getElementById(id);
-      if (!badge) return;
-      badge.textContent = count;
-      badge.classList.toggle('scale-100', count > 0);
-      badge.classList.toggle('scale-0', count === 0);
-    });
+    const headerBadge = document.getElementById('cartBadge');
+    if (headerBadge) {
+      headerBadge.textContent = count;
+      headerBadge.classList.toggle('inline-flex', count > 0);
+      headerBadge.classList.toggle('hidden', count === 0);
+    }
+
+    const navBadge = document.getElementById('navCartBadge');
+    if (navBadge) {
+      navBadge.textContent = count;
+      navBadge.classList.toggle('scale-100', count > 0);
+      navBadge.classList.toggle('scale-0', count === 0);
+    }
+
+    // Barra flutuante de carrinho no mobile
+    const mobileBar = document.getElementById('mobileCartBar');
+    const mobileCount = document.getElementById('mobileCartCountPill');
+    const mobileTotal = document.getElementById('mobileCartTotalText');
+    if (mobileBar) {
+      mobileBar.classList.toggle('is-hidden', count === 0);
+    }
+    if (mobileCount) mobileCount.textContent = count;
+    if (mobileTotal) mobileTotal.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
   }
 
   renderCartContent() {

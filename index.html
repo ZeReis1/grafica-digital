@@ -8,7 +8,7 @@
   <meta name="description" content="Sul Design — Impressos de alta precisão com simulador de preços em tempo real. Cartões de visita, adesivos, panfletos, banners e comunicação visual.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Google Fonts: Bricolage Grotesque (Display Editorial) + Plus Jakarta Sans (UI) + JetBrains Mono -->
+  <!-- Google Fonts: Bricolage Grotesque + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -51,31 +51,31 @@
   <!-- Canvas Confetti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 
-  <!-- Sistema de Design Editorial v3.0 -->
-  <link rel="stylesheet" href="css/styles.css?v=3.0">
+  <!-- Sistema de Design Mobile-First v3.1 -->
+  <link rel="stylesheet" href="css/styles.css?v=3.1">
 </head>
 <body class="mobile-safe-bottom studio-canvas-bg" data-hide-cloud-badge="true">
 
   <a href="#catalogo" class="skip-link">Pular para o catálogo</a>
 
-  <!-- ================= HEADER ARCHITECTURAL ================= -->
+  <!-- ================= HEADER MOBILE-FIRST ================= -->
   <header class="header-glass">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 min-h-[58px] sm:min-h-[68px] flex items-center justify-between gap-2.5 sm:gap-4">
       <!-- Marca Sul Design -->
-      <a href="index.html" class="flex items-center gap-3 group shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-white border border-stone-200/90 shadow-xs flex items-center justify-center p-1.5 transition group-hover:border-orange-300">
+      <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-stone-200/90 shadow-xs flex items-center justify-center p-1 sm:p-1.5 transition group-hover:border-orange-300">
           <img src="img/logo-icon.png" alt="Sul Design" width="32" height="32" class="w-full h-full object-contain">
         </div>
         <div class="leading-tight">
           <div class="flex items-center gap-2">
-            <span id="headerStoreName" class="font-display font-extrabold text-zinc-950 text-lg tracking-tight">Sul Design</span>
+            <span id="headerStoreName" class="font-display font-extrabold text-zinc-950 text-base sm:text-lg tracking-tight">Sul Design</span>
             <span class="cmyk-dots hidden sm:inline-flex" aria-hidden="true">
               <span class="cmyk-c"></span><span class="cmyk-m"></span><span class="cmyk-y"></span><span class="cmyk-k"></span>
             </span>
           </div>
           <span class="text-[11px] font-semibold text-emerald-700 inline-flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            Balcão online aberto
+            <span>Balcão aberto</span>
           </span>
         </div>
       </a>
@@ -102,98 +102,126 @@
             id="clearSearchBtnDesktop"
             onclick="app.clearSearch()"
             aria-label="Limpar busca"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-stone-200/80 hover:bg-stone-300 text-zinc-700 flex items-center justify-center transition"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-stone-200/80 hover:bg-stone-300 text-zinc-700 flex items-center justify-center transition !min-h-0"
           >
             <i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>
           </button>
         </form>
       </search>
 
-      <!-- Ações do Cliente -->
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Ações Rápidas -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button
           type="button"
           onclick="app.openTrackerModal()"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full text-xs font-bold text-zinc-700 bg-white border border-stone-200/90 hover:border-zinc-400 hover:text-zinc-950 transition"
+          aria-label="Rastrear pedido"
+          class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 rounded-full text-xs font-bold text-zinc-700 bg-white border border-stone-200/90 hover:border-zinc-400 hover:text-zinc-950 transition"
         >
           <i data-lucide="package-search" class="w-4 h-4 text-brand-500" aria-hidden="true"></i>
-          <span>Rastrear</span>
+          <span class="hidden sm:inline">Rastrear</span>
         </button>
 
         <button
           type="button"
           onclick="app.openCartModal()"
           aria-label="Abrir carrinho de compras"
-          class="relative inline-flex items-center gap-2 px-3.5 h-10 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold transition shadow-xs"
+          class="relative inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold transition shadow-xs"
         >
           <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
           <span class="hidden sm:inline">Carrinho</span>
           <span
             id="cartBadge"
-            class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand-500 text-white text-[11px] font-extrabold tabular-nums transition-transform scale-0"
+            class="hidden items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-brand-500 text-white text-[10px] font-extrabold tabular-nums"
           >0</span>
         </button>
       </div>
     </div>
+
+    <!-- Busca Fixa no Topo (Mobile) - Acesso imediato com o polegar -->
+    <search class="md:hidden px-3.5 pb-2.5">
+      <form onsubmit="event.preventDefault(); app.scrollToCatalog();" role="search" class="relative">
+        <label for="searchInputMobile" class="visually-hidden">Buscar produto</label>
+        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" aria-hidden="true"></i>
+        <input
+          type="search"
+          id="searchInputMobile"
+          name="q"
+          placeholder="Buscar cartão, adesivo, banner"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="search"
+          class="w-full pl-10 pr-10 py-2 text-base bg-white border border-stone-200 rounded-full text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15 transition"
+          oninput="app.handleSearch(this.value)"
+        >
+        <button
+          type="button"
+          id="clearSearchBtnMobile"
+          onclick="app.clearSearch()"
+          aria-label="Limpar busca"
+          class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-stone-200/90 text-zinc-700 flex items-center justify-center !min-h-0"
+        >
+          <i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        </button>
+      </form>
+    </search>
   </header>
 
-  <!-- ================= HERO STUDIO SHOWCASE ================= -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-4">
-    <div class="hero-surface p-6 sm:p-9 lg:p-11">
-      <!-- Marcas de corte sutis (Identidade Gráfica) -->
+  <!-- ================= HERO MOBILE-FIRST (COMPACTO NO CELULAR, SHOWCASE NO PC) ================= -->
+  <section class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-3 sm:pt-7 pb-2 sm:pb-4">
+    <div class="hero-surface p-4 sm:p-9 lg:p-11">
       <span class="crop-mark crop-mark-tl hidden sm:block" aria-hidden="true"></span>
       <span class="crop-mark crop-mark-tr hidden sm:block" aria-hidden="true"></span>
       <span class="crop-mark crop-mark-bl hidden sm:block" aria-hidden="true"></span>
       <span class="crop-mark crop-mark-br hidden sm:block" aria-hidden="true"></span>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- Coluna Editorial (Esquerda) -->
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <!-- Coluna Editorial -->
+        <div class="lg:col-span-7 space-y-3 sm:space-y-5">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-[11px] sm:text-xs font-bold">
             <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
             Gráfica Digital & Comunicação Visual
           </div>
 
-          <h1 class="font-display text-3xl sm:text-4xl lg:text-[2.9rem] font-extrabold text-zinc-950 leading-[1.08] tracking-tight">
+          <h1 class="hero-headline font-display font-extrabold text-zinc-950 tracking-tight">
             Impressos de precisão, do orçamento à entrega <span class="text-brand-500">sem burocracia.</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-zinc-600 max-w-xl leading-relaxed font-medium">
-            Escolha o material, simule o valor na hora com acabamento profissional e feche seu pedido em segundos pelo WhatsApp.
+          <p class="text-xs sm:text-base text-zinc-600 max-w-xl leading-relaxed font-medium">
+            Simule o valor na hora com acabamento profissional e finalize direto pelo WhatsApp.
           </p>
 
-          <!-- CTAs com Hierarquia Clara -->
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#catalogo" class="btn-primary">
-              <span>Explorar Catálogo</span>
-              <i data-lucide="arrow-down-right" class="w-4 h-4" aria-hidden="true"></i>
+          <!-- CTAs Otimizados para o Polegar (2 colunas lado a lado no celular) -->
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 pt-0.5">
+            <a href="#catalogo" class="btn-primary !px-3 sm:!px-5 !text-xs sm:!text-sm">
+              <span>Ver Catálogo</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
             </a>
-            <button type="button" onclick="app.openCustomQuoteWhatsApp()" class="btn-secondary">
-              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600" aria-hidden="true"></i>
-              <span>Projeto Sob Medida</span>
+            <button type="button" onclick="app.openCustomQuoteWhatsApp()" class="btn-secondary !px-3 sm:!px-5 !text-xs sm:!text-sm">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true"></i>
+              <span>Sob Medida</span>
             </button>
           </div>
 
-          <!-- Barra de Confiança Minimalista -->
-          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-5 border-t border-stone-200/80 max-w-lg">
+          <!-- Barra de Confiança Compacta -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-6 pt-3 sm:pt-5 border-t border-stone-200/80 max-w-lg">
             <div>
-              <span class="font-display font-extrabold text-zinc-950 text-sm sm:text-base block">24h – 48h</span>
-              <span class="text-[11px] sm:text-xs text-zinc-500 font-medium">Produção ágil</span>
+              <span class="font-display font-extrabold text-zinc-950 text-xs sm:text-base block">24h – 48h</span>
+              <span class="text-[10px] sm:text-xs text-zinc-500 font-medium">Produção ágil</span>
             </div>
             <div>
-              <span class="font-display font-extrabold text-zinc-950 text-sm sm:text-base block">Arte Própria</span>
-              <span class="text-[11px] sm:text-xs text-zinc-500 font-medium">Ou criamos p/ você</span>
+              <span class="font-display font-extrabold text-zinc-950 text-xs sm:text-base block">Arte Própria</span>
+              <span class="text-[10px] sm:text-xs text-zinc-500 font-medium">Ou criamos</span>
             </div>
             <div>
-              <span class="font-display font-extrabold text-zinc-950 text-sm sm:text-base block">Pix & Cartão</span>
-              <span class="text-[11px] sm:text-xs text-zinc-500 font-medium">Aprovação na hora</span>
+              <span class="font-display font-extrabold text-zinc-950 text-xs sm:text-base block">Pix & Cartão</span>
+              <span class="text-[10px] sm:text-xs text-zinc-500 font-medium">Na hora</span>
             </div>
           </div>
         </div>
 
-        <!-- Coluna Bento Showcase (Direita - Acesso Rápido em 1 Clique) -->
-        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-          <!-- Card Destaque LCP -->
+        <!-- Bento Showcase (Desktop — no celular o catálogo real aparece logo abaixo!) -->
+        <div class="hidden lg:grid lg:col-span-5 grid-cols-2 gap-3">
           <button
             type="button"
             onclick="app.openCalculator('cartao-visita')"
@@ -206,7 +234,7 @@
               </span>
             </div>
             <div class="flex items-center gap-4">
-              <div class="w-28 h-20 sm:w-32 sm:h-24 rounded-xl bg-white border border-stone-200/80 p-2 shrink-0 flex items-center justify-center overflow-hidden">
+              <div class="w-32 h-24 rounded-xl bg-white border border-stone-200/80 p-2 shrink-0 flex items-center justify-center overflow-hidden">
                 <img
                   src="img/produtos/cartao-visita.jpg"
                   alt="Cartão de Visita Premium Couché 300g"
@@ -224,7 +252,6 @@
             </div>
           </button>
 
-          <!-- Mini Card Adesivos -->
           <button
             type="button"
             onclick="app.openCalculator('adesivo-vinil')"
@@ -239,11 +266,10 @@
                 class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
               >
             </div>
-            <span class="font-display font-bold text-zinc-950 text-xs sm:text-sm block leading-tight">Adesivos Vinil</span>
+            <span class="font-display font-bold text-zinc-950 text-sm block leading-tight">Adesivos Vinil</span>
             <span class="font-mono text-xs font-bold text-brand-600 tabular-nums">R$ 48,00+</span>
           </button>
 
-          <!-- Mini Card Banners -->
           <button
             type="button"
             onclick="app.openCalculator('banner-lona')"
@@ -258,7 +284,7 @@
                 class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
               >
             </div>
-            <span class="font-display font-bold text-zinc-950 text-xs sm:text-sm block leading-tight">Banners 440g</span>
+            <span class="font-display font-bold text-zinc-950 text-sm block leading-tight">Banners 440g</span>
             <span class="font-mono text-xs font-bold text-brand-600 tabular-nums">R$ 55,00+</span>
           </button>
         </div>
@@ -266,78 +292,49 @@
     </div>
   </section>
 
-  <!-- ================= COMO FUNCIONA (3 PASSOS RÁPIDOS) ================= -->
-  <section aria-label="Como funciona o pedido" class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <div class="bg-white/85 border border-stone-200/80 rounded-2xl px-4 py-3.5 flex items-center gap-3.5">
-        <span class="font-mono font-bold text-xs text-brand-600 bg-brand-50 border border-brand-200 w-8 h-8 rounded-lg flex items-center justify-center shrink-0">01</span>
-        <div>
-          <h2 class="font-display font-bold text-zinc-950 text-sm leading-tight">Simule na hora</h2>
-          <p class="text-xs text-zinc-500">Escolha tiragem, papel e veja o preço exato.</p>
+  <!-- ================= COMO FUNCIONA (SWIPE HORIZONTAL COMPACTO NO MOBILE) ================= -->
+  <section aria-label="Como funciona o pedido" class="max-w-7xl mx-auto px-3.5 sm:px-6 py-2">
+    <div class="swipe-strip sm:grid sm:grid-cols-3 sm:overflow-visible">
+      <div class="min-w-[235px] sm:min-w-0 shrink-0 bg-white/90 border border-stone-200/80 rounded-2xl px-3.5 py-2.5 sm:py-3.5 flex items-center gap-3">
+        <span class="font-mono font-bold text-xs text-brand-600 bg-brand-50 border border-brand-200 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0">01</span>
+        <div class="min-w-0">
+          <h2 class="font-display font-bold text-zinc-950 text-xs sm:text-sm leading-tight">Simule na hora</h2>
+          <p class="text-[11px] sm:text-xs text-zinc-500 leading-snug">Veja o preço exato por tiragem.</p>
         </div>
       </div>
-      <div class="bg-white/85 border border-stone-200/80 rounded-2xl px-4 py-3.5 flex items-center gap-3.5">
-        <span class="font-mono font-bold text-xs text-brand-600 bg-brand-50 border border-brand-200 w-8 h-8 rounded-lg flex items-center justify-center shrink-0">02</span>
-        <div>
-          <h2 class="font-display font-bold text-zinc-950 text-sm leading-tight">Arte pronta ou sob medida</h2>
-          <p class="text-xs text-zinc-500">Envie seu arquivo ou peça criação profissional.</p>
+      <div class="min-w-[235px] sm:min-w-0 shrink-0 bg-white/90 border border-stone-200/80 rounded-2xl px-3.5 py-2.5 sm:py-3.5 flex items-center gap-3">
+        <span class="font-mono font-bold text-xs text-brand-600 bg-brand-50 border border-brand-200 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0">02</span>
+        <div class="min-w-0">
+          <h2 class="font-display font-bold text-zinc-950 text-xs sm:text-sm leading-tight">Arte pronta ou sob medida</h2>
+          <p class="text-[11px] sm:text-xs text-zinc-500 leading-snug">Envie seu arquivo ou peça criação.</p>
         </div>
       </div>
-      <div class="bg-white/85 border border-stone-200/80 rounded-2xl px-4 py-3.5 flex items-center gap-3.5">
-        <span class="font-mono font-bold text-xs text-brand-600 bg-brand-50 border border-brand-200 w-8 h-8 rounded-lg flex items-center justify-center shrink-0">03</span>
-        <div>
-          <h2 class="font-display font-bold text-zinc-950 text-sm leading-tight">Feche no WhatsApp</h2>
-          <p class="text-xs text-zinc-500">Retire no balcão ou receba via entrega.</p>
+      <div class="min-w-[235px] sm:min-w-0 shrink-0 bg-white/90 border border-stone-200/80 rounded-2xl px-3.5 py-2.5 sm:py-3.5 flex items-center gap-3">
+        <span class="font-mono font-bold text-xs text-brand-600 bg-brand-50 border border-brand-200 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0">03</span>
+        <div class="min-w-0">
+          <h2 class="font-display font-bold text-zinc-950 text-xs sm:text-sm leading-tight">Feche no WhatsApp</h2>
+          <p class="text-[11px] sm:text-xs text-zinc-500 leading-snug">Retire no balcão ou receba em casa.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= CATÁLOGO INTERATIVO ================= -->
-  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-10 scroll-mt-20">
+  <!-- ================= CATÁLOGO INTERATIVO (2 COLUNAS NO CELULAR -> 4 NO PC) ================= -->
+  <main id="catalogo" class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-3 sm:pt-5 pb-8 sm:pb-10">
 
-    <!-- Busca Mobile -->
-    <search class="md:hidden mb-4">
-      <form onsubmit="event.preventDefault();" role="search" class="relative">
-        <label for="searchInputMobile" class="visually-hidden">Buscar produto</label>
-        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" aria-hidden="true"></i>
-        <input
-          type="search"
-          id="searchInputMobile"
-          name="q"
-          placeholder="Buscar cartão, adesivo, banner..."
-          autocorrect="off"
-          autocapitalize="none"
-          spellcheck="false"
-          enterkeyhint="search"
-          class="sd-input !pl-10 !pr-10 !rounded-full !bg-white !border-stone-200"
-          oninput="app.handleSearch(this.value)"
-        >
-        <button
-          type="button"
-          id="clearSearchBtnMobile"
-          onclick="app.clearSearch()"
-          aria-label="Limpar busca"
-          class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-stone-200 text-zinc-700 flex items-center justify-center"
-        >
-          <i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>
-        </button>
-      </form>
-    </search>
-
-    <!-- Cabeçalho do Catálogo + Filtros -->
-    <div class="flex flex-col gap-4 mb-6">
-      <div class="flex items-end justify-between gap-3">
+    <!-- Cabeçalho do Catálogo + Chips de Categoria -->
+    <div class="flex flex-col gap-3 sm:gap-4 mb-4 sm:mb-6">
+      <div class="flex items-end justify-between gap-2">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-brand-600 block mb-0.5">Simulador em Tempo Real</span>
-          <h2 id="sectionTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950">Catálogo de Impressos</h2>
+          <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-brand-600 block mb-0.5">Simulador em Tempo Real</span>
+          <h2 id="sectionTitle" class="section-heading font-display font-extrabold text-zinc-950">Catálogo de Impressos</h2>
         </div>
-        <span id="productCount" aria-live="polite" class="text-xs font-semibold text-zinc-500 tabular-nums shrink-0 pb-1">
-          8 itens disponíveis
+        <span id="productCount" aria-live="polite" class="text-[11px] sm:text-xs font-semibold text-zinc-500 tabular-nums shrink-0 pb-0.5">
+          8 produtos
         </span>
       </div>
 
-      <!-- Chips de Categoria Limpos -->
+      <!-- Chips Swipeable com Touch Targets >= 44px -->
       <div class="category-scroll" id="categoryContainer" role="group" aria-label="Filtrar por categoria">
         <button type="button" class="cat-chip active" aria-pressed="true" data-cat="all" onclick="app.filterCategory('all', this)">
           <i data-lucide="layout-grid" class="w-3.5 h-3.5" aria-hidden="true"></i>
@@ -374,19 +371,19 @@
       </div>
     </div>
 
-    <!-- Grid 4 Colunas Equilibrado (8 Produtos = 2 Linhas Perfeitas no Desktop) -->
-    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <!-- Grid 2 Colunas Mobile -> 3 Colunas Tablet -> 4 Colunas Desktop -->
+    <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
       <!-- Renderizado via app.js -->
     </div>
 
     <!-- Estado Vazio de Busca -->
-    <div id="emptySearch" class="hidden text-center py-14 px-6 bg-white rounded-3xl border border-stone-200 mt-4">
+    <div id="emptySearch" class="hidden text-center py-12 px-5 bg-white rounded-3xl border border-stone-200 mt-4">
       <div class="w-12 h-12 rounded-2xl bg-stone-100 text-zinc-400 flex items-center justify-center mx-auto mb-3">
         <i data-lucide="search-x" class="w-6 h-6" aria-hidden="true"></i>
       </div>
       <h3 class="font-display font-bold text-zinc-900 text-lg">Nenhum produto encontrado</h3>
-      <p class="text-sm text-zinc-500 mt-1 max-w-md mx-auto">
-        Não achou exatamente o que procura? Fazemos projetos gráficos sob medida direto pelo WhatsApp.
+      <p class="text-xs sm:text-sm text-zinc-500 mt-1 max-w-md mx-auto">
+        Não achou o que procura? Fazemos projetos gráficos sob medida direto pelo WhatsApp.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5">
         <button type="button" onclick="app.clearSearch()" class="btn-secondary">
@@ -399,27 +396,26 @@
     </div>
   </main>
 
-  <!-- ================= BANNER PROJETOS SOB MEDIDA (ALTO CONTRASTE) ================= -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
-    <div class="relative rounded-3xl bg-zinc-950 text-white p-7 sm:p-10 overflow-hidden shadow-lg">
-      <!-- Acento sutil de luz laranja -->
+  <!-- ================= BANNER PROJETOS SOB MEDIDA ================= -->
+  <section class="max-w-7xl mx-auto px-3.5 sm:px-6 pb-8 sm:pb-12">
+    <div class="relative rounded-2xl sm:rounded-3xl bg-zinc-950 text-white p-5 sm:p-10 overflow-hidden shadow-lg">
       <div class="pointer-events-none absolute -right-24 -top-24 w-72 h-72 rounded-full bg-brand-500/20 blur-3xl" aria-hidden="true"></div>
 
-      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="max-w-2xl space-y-2">
-          <span class="text-xs font-mono uppercase tracking-widest text-brand-500 font-bold">Comunicação Visual Completa</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
+        <div class="max-w-2xl space-y-1.5 sm:space-y-2">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-brand-500 font-bold">Comunicação Visual</span>
+          <h2 class="font-display text-xl sm:text-3xl font-extrabold text-white leading-tight">
             Precisa de fachada em ACM, letra caixa ou adesivação?
           </h2>
-          <p class="text-sm text-zinc-300 leading-relaxed">
-            Atendemos projetos especiais para empresas, comércios e eventos — com medição, produção própria e instalação sob medida.
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            Projetos especiais para empresas, comércios e eventos — com medição, produção própria e instalação.
           </p>
         </div>
 
         <button
           type="button"
           onclick="app.openCustomQuoteWhatsApp()"
-          class="btn-primary shrink-0 self-start lg:self-center"
+          class="btn-primary w-full sm:w-auto shrink-0"
         >
           <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
           <span>Falar com Especialista</span>
@@ -429,10 +425,9 @@
   </section>
 
   <!-- ================= FOOTER ARCHITECTURAL ================= -->
-  <footer class="bg-white border-t border-stone-200/90 pt-10 pb-12 px-4 sm:px-6 text-zinc-600 text-xs">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8">
-      <!-- Coluna Marca -->
-      <div class="md:col-span-5 space-y-3">
+  <footer class="bg-white border-t border-stone-200/90 pt-8 pb-10 px-4 sm:px-6 text-zinc-600 text-xs">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-8">
+      <div class="md:col-span-5 space-y-2.5">
         <div class="flex items-center gap-2.5">
           <img src="img/logo-icon.png" alt="Sul Design" width="32" height="32" loading="lazy" class="w-8 h-8 rounded-lg object-contain border border-stone-200 p-1">
           <span id="footerStoreName" class="font-display font-extrabold text-zinc-950 text-base">Sul Design</span>
@@ -452,21 +447,19 @@
         </div>
       </div>
 
-      <!-- Coluna Pagamento -->
-      <div class="md:col-span-3 space-y-3">
+      <div class="md:col-span-3 space-y-2.5">
         <h3 class="font-display font-bold text-zinc-950 text-sm">Pagamento & Retirada</h3>
         <p class="text-zinc-500 leading-relaxed">
-          Pix com confirmação imediata, cartões de crédito e débito ou pagamento na retirada no balcão.
+          Pix com confirmação imediata, cartões de crédito e débito ou retirada no balcão.
         </p>
         <div class="flex flex-wrap gap-1.5">
           <span class="px-2.5 py-1 rounded-lg bg-stone-100 border border-stone-200 font-bold text-zinc-700">Pix</span>
-          <span class="px-2.5 py-1 rounded-lg bg-stone-100 border border-stone-200 font-bold text-zinc-700">Crédito & Débito</span>
+          <span class="px-2.5 py-1 rounded-lg bg-stone-100 border border-stone-200 font-bold text-zinc-700">Cartões</span>
           <span class="px-2.5 py-1 rounded-lg bg-stone-100 border border-stone-200 font-bold text-zinc-700">Balcão / Entrega</span>
         </div>
       </div>
 
-      <!-- Coluna Área Interna (Sócios) -->
-      <div class="md:col-span-4 space-y-3">
+      <div class="md:col-span-4 space-y-2.5">
         <h3 class="font-display font-bold text-zinc-950 text-sm">Acesso Interno • Sócios</h3>
         <p class="text-zinc-500 leading-relaxed">
           Ferramentas exclusivas da equipe Sul Design para gestão de produção, orçamentos e arquivos.
@@ -488,13 +481,32 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto border-t border-stone-100 mt-8 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-zinc-400 text-[11px]">
+    <div class="max-w-7xl mx-auto border-t border-stone-100 mt-7 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-zinc-400 text-[11px]">
       <span>© <span id="currentYear">2026</span> Sul Design • Gráfica Digital & Comunicação Visual.</span>
       <span class="cmyk-dots" aria-hidden="true">
         <span class="cmyk-c"></span><span class="cmyk-m"></span><span class="cmyk-y"></span><span class="cmyk-k"></span>
       </span>
     </div>
   </footer>
+
+  <!-- ================= BARRA FLUTUANTE DE CARRINHO (MOBILE APP UX) ================= -->
+  <div id="mobileCartBar" class="mobile-cart-bar is-hidden" role="region" aria-label="Resumo do carrinho">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span id="mobileCartCountPill" class="w-7 h-7 rounded-lg bg-brand-500 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">0</span>
+      <div class="leading-tight min-w-0">
+        <span class="text-[10px] text-zinc-400 font-semibold block">Total no carrinho</span>
+        <span id="mobileCartTotalText" class="font-mono font-bold text-sm text-white tabular-nums">R$ 0,00</span>
+      </div>
+    </div>
+    <button
+      type="button"
+      onclick="app.openCartModal()"
+      class="px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-xs inline-flex items-center gap-1 shrink-0 !min-h-[40px]"
+    >
+      <span>Finalizar</span>
+      <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+    </button>
+  </div>
 
   <!-- ================= BOTTOM NAVIGATION BAR (APENAS MOBILE) ================= -->
   <nav class="bottom-nav" aria-label="Navegação principal mobile">
@@ -521,25 +533,24 @@
     </a>
   </nav>
 
-  <!-- ================= BOTÃO FLUTUANTE WHATSAPP ================= -->
+  <!-- ================= BOTÃO FLUTUANTE WHATSAPP (APENAS DESKTOP) ================= -->
   <a id="floatingWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="Falar com a Sul Design no WhatsApp">
     <i data-lucide="message-circle" class="w-5 h-5" aria-hidden="true"></i>
-    <span class="hidden md:inline">WhatsApp</span>
+    <span>WhatsApp</span>
   </a>
 
   <!-- ================= DIALOG 1: SIMULADOR DE PREÇO & CONFIGURAÇÃO ================= -->
   <dialog id="calculatorModal" class="sd-dialog" closedby="any" aria-labelledby="calcProductName">
     <div class="sheet-handle" aria-hidden="true"></div>
 
-    <!-- Cabeçalho -->
-    <div class="px-5 py-4 border-b border-stone-200/80 flex items-center justify-between gap-3 bg-white shrink-0">
-      <div class="flex items-center gap-3.5 min-w-0">
-        <div class="w-12 h-12 rounded-xl bg-stone-50 border border-stone-200 p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
+    <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-stone-200/80 flex items-center justify-between gap-3 bg-white shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-stone-50 border border-stone-200 p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
           <img id="calcProductThumb" src="img/produtos/cartao-visita.jpg" alt="" width="48" height="48" fetchpriority="low" class="w-full h-full object-contain">
         </div>
         <div class="min-w-0">
-          <h1 id="calcProductName" class="font-display font-extrabold text-zinc-950 text-lg leading-tight truncate">Configurar Produto</h1>
-          <span id="calcProductTurnaround" class="text-xs text-zinc-500 font-semibold inline-flex items-center gap-1 mt-0.5">
+          <h1 id="calcProductName" class="font-display font-extrabold text-zinc-950 text-base sm:text-lg leading-tight">Configurar Produto</h1>
+          <span id="calcProductTurnaround" class="text-[11px] sm:text-xs text-zinc-500 font-semibold block mt-0.5">
             Prazo: 2 a 3 dias úteis
           </span>
         </div>
@@ -548,49 +559,43 @@
         type="button"
         onclick="app.closeCalculatorModal()"
         aria-label="Fechar simulador"
-        class="w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-200 text-zinc-700 flex items-center justify-center shrink-0 transition"
+        class="w-11 h-11 rounded-full bg-stone-100 hover:bg-stone-200 text-zinc-700 flex items-center justify-center shrink-0 transition"
       >
         <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
       </button>
     </div>
 
-    <!-- Corpo Scrollável -->
-    <div class="p-5 overflow-y-auto space-y-5 flex-1 bg-[#FAF9F6]">
-      <!-- Formato / Tamanho (aparece quando o produto possui múltiplos tamanhos) -->
+    <div class="p-4 sm:p-5 overflow-y-auto space-y-5 flex-1 bg-[#FAF9F6]">
       <fieldset id="calcSizeSection" class="hidden space-y-2 border-0 p-0 m-0">
         <legend class="text-xs font-extrabold text-zinc-700 uppercase tracking-wider">Formato / Tamanho</legend>
         <div id="calcSizes" class="space-y-2"></div>
       </fieldset>
 
-      <!-- Quantidade / Tiragem -->
       <fieldset class="space-y-2 border-0 p-0 m-0">
         <legend class="text-xs font-extrabold text-zinc-700 uppercase tracking-wider">Tiragem / Quantidade</legend>
         <div id="calcQuantities" class="option-grid"></div>
       </fieldset>
 
-      <!-- Papel / Material -->
       <fieldset id="calcPaperSection" class="space-y-2 border-0 p-0 m-0">
         <legend class="text-xs font-extrabold text-zinc-700 uppercase tracking-wider">Papel / Material</legend>
         <div id="calcPapers" class="space-y-2"></div>
       </fieldset>
 
-      <!-- Acabamento -->
       <fieldset id="calcFinishSection" class="space-y-2 border-0 p-0 m-0">
         <legend class="text-xs font-extrabold text-zinc-700 uppercase tracking-wider">Acabamento</legend>
         <div id="calcFinishes" class="space-y-2"></div>
       </fieldset>
 
-      <!-- Criação de Arte -->
       <fieldset class="space-y-2 border-0 p-0 m-0">
         <legend class="text-xs font-extrabold text-zinc-700 uppercase tracking-wider">Arte Gráfica</legend>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <label class="choice-row !items-start" id="artReadyLabel">
             <div class="flex items-start gap-2.5">
               <input type="radio" name="artChoice" value="ready" checked onchange="app.handleArtChange('ready')" class="mt-0.5">
               <div>
                 <span class="block text-xs font-bold text-zinc-900">Já tenho a arte pronta</span>
                 <span class="block text-[11px] text-zinc-500 mt-0.5">PDF, Corel, Canva ou JPG</span>
-                <span class="inline-block mt-1.5 text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Sem custo</span>
+                <span class="inline-block mt-1 text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Sem custo</span>
               </div>
             </div>
           </label>
@@ -601,28 +606,26 @@
               <div>
                 <span class="block text-xs font-bold text-zinc-900">Criar arte profissional</span>
                 <span class="block text-[11px] text-zinc-500 mt-0.5">A Sul Design cria do zero</span>
-                <span id="artFeeBadge" class="inline-block mt-1.5 text-[10px] font-extrabold text-brand-700 bg-brand-50 border border-brand-200 px-2 py-0.5 rounded-full tabular-nums">+ R$ 35,00</span>
+                <span id="artFeeBadge" class="inline-block mt-1 text-[10px] font-extrabold text-brand-700 bg-brand-50 border border-brand-200 px-2 py-0.5 rounded-full tabular-nums">+ R$ 35,00</span>
               </div>
             </div>
           </label>
         </div>
       </fieldset>
 
-      <!-- Opcionais Extras -->
       <fieldset id="calcExtrasSection" class="hidden space-y-2 border-0 p-0 m-0">
         <legend class="text-xs font-extrabold text-zinc-700 uppercase tracking-wider">Opcionais</legend>
         <div id="calcExtras" class="space-y-2"></div>
       </fieldset>
     </div>
 
-    <!-- Rodapé Fixo com Preço Dinâmico -->
-    <div class="px-5 py-4 bg-white border-t border-stone-200/90 shrink-0">
-      <div class="flex items-end justify-between gap-4 mb-3.5">
+    <div class="sd-dialog-footer">
+      <div class="flex items-end justify-between gap-3 mb-3">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 block">Total estimado</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">Total estimado</span>
           <div class="flex items-baseline gap-1">
             <span class="text-xs font-bold text-zinc-500">R$</span>
-            <span id="calcTotalValue" class="font-display text-3xl font-extrabold text-zinc-950 tabular-nums leading-none">0,00</span>
+            <span id="calcTotalValue" class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950 tabular-nums leading-none">0,00</span>
           </div>
         </div>
         <div class="text-right">
@@ -633,13 +636,13 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-5 gap-2.5">
-        <button type="button" onclick="app.addCurrentToCart()" class="col-span-2 btn-secondary !text-xs !px-3">
-          <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+      <div class="grid grid-cols-5 gap-2">
+        <button type="button" onclick="app.addCurrentToCart()" class="col-span-2 btn-secondary !text-xs !px-2.5">
+          <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
           <span>+ Carrinho</span>
         </button>
-        <button type="button" onclick="app.orderCurrentViaWhatsApp()" class="col-span-3 btn-whatsapp !text-xs !min-h-[48px] !py-3">
-          <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
+        <button type="button" onclick="app.orderCurrentViaWhatsApp()" class="col-span-3 btn-whatsapp !text-xs !min-h-[48px] !py-2.5 !px-3">
+          <i data-lucide="message-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
           <span>Pedir no WhatsApp</span>
         </button>
       </div>
@@ -650,13 +653,13 @@
   <dialog id="cartModal" class="sd-dialog" closedby="any" aria-labelledby="cartDialogTitle">
     <div class="sheet-handle" aria-hidden="true"></div>
 
-    <div class="px-5 py-4 border-b border-stone-200/80 flex items-center justify-between bg-white shrink-0">
+    <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-stone-200/80 flex items-center justify-between bg-white shrink-0">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center">
+        <div class="w-9 h-9 rounded-xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center shrink-0">
           <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
         </div>
         <div>
-          <h1 id="cartDialogTitle" class="font-display font-extrabold text-zinc-950 text-lg leading-tight">Seu Pedido</h1>
+          <h1 id="cartDialogTitle" class="font-display font-extrabold text-zinc-950 text-base sm:text-lg leading-tight">Seu Pedido</h1>
           <span id="cartItemCountLabel" class="text-[11px] font-semibold text-zinc-500">Revise e envie para o WhatsApp</span>
         </div>
       </div>
@@ -664,28 +667,26 @@
         type="button"
         onclick="app.closeCartModal()"
         aria-label="Fechar carrinho"
-        class="w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-200 text-zinc-700 flex items-center justify-center transition"
+        class="w-11 h-11 rounded-full bg-stone-100 hover:bg-stone-200 text-zinc-700 flex items-center justify-center transition"
       >
         <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
       </button>
     </div>
 
-    <div class="p-5 overflow-y-auto space-y-5 flex-1 bg-[#FAF9F6]">
+    <div class="p-4 sm:p-5 overflow-y-auto space-y-5 flex-1 bg-[#FAF9F6]">
       <div id="cartItemsList" class="space-y-3"></div>
 
-      <!-- Carrinho Vazio -->
       <div id="cartEmptyState" class="hidden text-center py-10">
         <div class="w-14 h-14 rounded-2xl bg-white border border-stone-200 text-zinc-400 flex items-center justify-center mx-auto mb-3">
           <i data-lucide="shopping-bag" class="w-6 h-6" aria-hidden="true"></i>
         </div>
         <p class="font-display font-bold text-zinc-900 text-base">Seu carrinho está vazio</p>
-        <p class="text-xs text-zinc-500 mt-1 max-w-xs mx-auto">Escolha qualquer material do catálogo para simular o preço e adicionar aqui.</p>
+        <p class="text-xs text-zinc-500 mt-1 max-w-xs mx-auto">Toque em qualquer produto do catálogo para simular o preço e adicionar aqui.</p>
         <button type="button" onclick="app.closeCartModal()" class="btn-primary mt-5 !text-xs">
           Explorar Catálogo
         </button>
       </div>
 
-      <!-- Formulário Semântico & Acessível -->
       <form id="checkoutForm" novalidate aria-labelledby="checkoutFormHeading" class="space-y-4 pt-4 border-t border-stone-200">
         <h2 id="checkoutFormHeading" class="font-display font-bold text-zinc-900 text-sm">Seus dados para finalizar</h2>
 
@@ -730,17 +731,17 @@
 
         <fieldset class="space-y-2 border-0 p-0 m-0">
           <legend class="block text-xs font-bold text-zinc-800 mb-1">Retirada ou Entrega</legend>
-          <div class="grid grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-2 gap-2">
             <label class="choice-row !py-2.5 !px-3">
               <div class="flex items-center gap-2">
                 <input type="radio" name="deliveryType" value="balcao" checked onchange="app.toggleDeliveryAddress(false)">
-                <span class="text-xs font-bold text-zinc-800">Retirar no Balcão</span>
+                <span class="text-xs font-bold text-zinc-800">Balcão</span>
               </div>
             </label>
             <label class="choice-row !py-2.5 !px-3">
               <div class="flex items-center gap-2">
                 <input type="radio" name="deliveryType" value="entrega" onchange="app.toggleDeliveryAddress(true)">
-                <span class="text-xs font-bold text-zinc-800">Entrega / Motoboy</span>
+                <span class="text-xs font-bold text-zinc-800">Entrega</span>
               </div>
             </label>
           </div>
@@ -779,7 +780,7 @@
             aria-describedby="artLinkHelp"
             class="sd-input"
           >
-          <p id="artLinkHelp" class="text-[11px] text-zinc-500">Se preferir, envie o arquivo diretamente na conversa do WhatsApp.</p>
+          <p id="artLinkHelp" class="text-[11px] text-zinc-500">Ou envie o arquivo diretamente na conversa do WhatsApp.</p>
         </div>
 
         <div class="space-y-1.5">
@@ -791,19 +792,18 @@
             name="clientNotes"
             rows="2"
             enterkeyhint="done"
-            placeholder="Algum detalhe de corte, cor ou prazo específico?"
+            placeholder="Algum detalhe de corte, cor ou prazo?"
             class="sd-textarea"
           ></textarea>
         </div>
 
-        <!-- Cartão Pix -->
-        <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-4">
+        <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-3.5">
           <div class="flex items-center justify-between gap-2 mb-1">
             <span class="text-xs font-extrabold text-emerald-950 inline-flex items-center gap-1.5">
               <i data-lucide="qr-code" class="w-4 h-4 text-emerald-600" aria-hidden="true"></i>
               Pagamento via Pix
             </span>
-            <button type="button" onclick="app.copyPixKey()" class="text-[11px] font-bold text-emerald-800 bg-white border border-emerald-200 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition">
+            <button type="button" onclick="app.copyPixKey()" class="text-[11px] font-bold text-emerald-800 bg-white border border-emerald-200 hover:bg-emerald-100 px-2.5 py-1.5 rounded-lg transition !min-h-0">
               Copiar chave
             </button>
           </div>
@@ -814,8 +814,7 @@
       </form>
     </div>
 
-    <!-- Rodapé Carrinho -->
-    <div id="cartFooter" class="px-5 py-4 bg-white border-t border-stone-200/90 shrink-0">
+    <div id="cartFooter" class="sd-dialog-footer">
       <div class="flex items-baseline justify-between mb-3">
         <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Total do pedido</span>
         <div class="flex items-baseline gap-1">
@@ -835,27 +834,27 @@
   <dialog id="trackerModal" class="sd-dialog sd-dialog-sm" closedby="any" aria-labelledby="trackerDialogTitle">
     <div class="sheet-handle" aria-hidden="true"></div>
 
-    <div class="px-5 py-4 border-b border-stone-200/80 flex items-center justify-between bg-white shrink-0">
+    <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-stone-200/80 flex items-center justify-between bg-white shrink-0">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center">
+        <div class="w-9 h-9 rounded-xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center shrink-0">
           <i data-lucide="package-search" class="w-4 h-4" aria-hidden="true"></i>
         </div>
-        <h1 id="trackerDialogTitle" class="font-display font-extrabold text-zinc-950 text-lg leading-tight">Rastrear Pedido</h1>
+        <h1 id="trackerDialogTitle" class="font-display font-extrabold text-zinc-950 text-base sm:text-lg leading-tight">Rastrear Pedido</h1>
       </div>
       <button
         type="button"
         onclick="app.closeTrackerModal()"
         aria-label="Fechar rastreador"
-        class="w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-200 text-zinc-700 flex items-center justify-center transition"
+        class="w-11 h-11 rounded-full bg-stone-100 hover:bg-stone-200 text-zinc-700 flex items-center justify-center transition"
       >
         <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
       </button>
     </div>
 
-    <div class="p-5 space-y-4 overflow-y-auto bg-[#FAF9F6]">
+    <div class="p-4 sm:p-5 pb-6 space-y-4 overflow-y-auto bg-[#FAF9F6]">
       <form id="trackerForm" novalidate class="space-y-2">
         <label for="trackerInput" class="block text-xs font-bold text-zinc-800">
-          Código do pedido ou número do WhatsApp
+          Código do pedido ou WhatsApp
         </label>
         <div class="flex gap-2">
           <input
@@ -870,7 +869,7 @@
             placeholder="Ex: PED-1082 ou 3599881..."
             class="sd-input flex-1"
           >
-          <button type="submit" class="btn-primary !px-5 !text-xs shrink-0">
+          <button type="submit" class="btn-primary !px-4 !text-xs shrink-0">
             Consultar
           </button>
         </div>
@@ -882,7 +881,7 @@
 
   <!-- ================= DIALOG 4: CONFIRMAÇÃO DE PEDIDO ================= -->
   <dialog id="confirmOrderModal" class="sd-dialog sd-dialog-sm" closedby="any" aria-labelledby="confirmOrderTitle">
-    <div class="p-6 text-center bg-white space-y-4">
+    <div class="p-5 sm:p-6 pb-7 text-center bg-white space-y-4">
       <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
         <i data-lucide="check-circle-2" class="w-8 h-8" aria-hidden="true"></i>
       </div>
@@ -901,7 +900,7 @@
   </dialog>
 
   <!-- SCRIPTS -->
-  <script src="js/storage.js?v=3.0"></script>
-  <script src="js/app.js?v=3.0"></script>
+  <script src="js/storage.js?v=3.1"></script>
+  <script src="js/app.js?v=3.1"></script>
 </body>
 </html>

@@ -52,7 +52,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <!-- Estilos Customizados & Responsivos -->
-  <link rel="stylesheet" href="css/styles.css?v=3.0">
+  <link rel="stylesheet" href="css/styles.css?v=3.1">
   <style>
     .admin-card {
       background: white;
@@ -201,14 +201,14 @@
     <!-- ================= ÁREA DE CONTEÚDO PRINCIPAL (NOTEBOOK / PC) ================= -->
     <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
 
-      <!-- Topbar do Admin com Ações de 1 Toque -->
-      <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 sticky top-0 z-30 shadow-sm">
-        <div class="flex items-center gap-3">
-          <h2 id="currentTabTitle" class="text-base sm:text-lg font-black text-slate-900">Repartição de Lucros dos Sócios</h2>
+      <!-- Topbar do Admin com Ações de 1 Toque (Adaptável Mobile) -->
+      <header class="bg-white border-b border-slate-200 px-3.5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5 sticky top-0 z-30 shadow-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <h2 id="currentTabTitle" class="text-sm sm:text-lg font-black text-slate-900">Repartição de Lucros dos Sócios</h2>
         </div>
 
         <!-- Botões de Ação do Dia a Dia -->
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <!-- Badge de Sincronização em Nuvem em Tempo Real -->
           <div id="cloudSyncSlot"></div>
 
