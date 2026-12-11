@@ -247,45 +247,45 @@
               <div class="min-w-0">
                 <span class="font-display font-extrabold text-zinc-950 text-base block leading-snug">Cartão de Visita 300g</span>
                 <span class="text-xs text-zinc-500 block mt-0.5">Verniz localizado ou fosco</span>
-                <span class="font-mono font-bold text-sm text-brand-600 block mt-2 tabular-nums">A partir de R$ 65,00</span>
+                <span class="font-mono font-bold text-sm text-brand-600 block mt-2 tabular-nums">A partir de R$ 75,00</span>
               </div>
             </div>
           </button>
 
           <button
             type="button"
-            onclick="app.openCalculator('adesivo-vinil')"
+            onclick="app.openCalculator('tags-ecommerce')"
             class="hero-bento-card p-3 text-left group"
           >
             <div class="w-full aspect-[4/3] rounded-xl bg-white border border-stone-200/80 p-2 mb-2.5 flex items-center justify-center overflow-hidden">
               <img
-                src="img/produtos/adesivo-vinil.jpg"
-                alt="Adesivos e Rótulos em Vinil"
+                src="img/produtos/tags-ecommerce.jpg"
+                alt="Tags e Cartões de Agradecimento"
                 width="200"
                 height="150"
                 class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
               >
             </div>
-            <span class="font-display font-bold text-zinc-950 text-sm block leading-tight">Adesivos Vinil</span>
-            <span class="font-mono text-xs font-bold text-brand-600 tabular-nums">R$ 48,00+</span>
+            <span class="font-display font-bold text-zinc-950 text-sm block leading-tight">Tags & Kit Loja</span>
+            <span class="font-mono text-xs font-bold text-brand-600 tabular-nums">R$ 85,00+</span>
           </button>
 
           <button
             type="button"
-            onclick="app.openCalculator('banner-lona')"
+            onclick="app.openCalculator('wind-banner')"
             class="hero-bento-card p-3 text-left group"
           >
             <div class="w-full aspect-[4/3] rounded-xl bg-white border border-stone-200/80 p-2 mb-2.5 flex items-center justify-center overflow-hidden">
               <img
-                src="img/produtos/banner-lona.jpg"
-                alt="Banners e Lonas 440g"
+                src="img/produtos/wind-banner.jpg"
+                alt="Wind Banner Completo Pena e Gota"
                 width="200"
                 height="150"
                 class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
               >
             </div>
-            <span class="font-display font-bold text-zinc-950 text-sm block leading-tight">Banners 440g</span>
-            <span class="font-mono text-xs font-bold text-brand-600 tabular-nums">R$ 55,00+</span>
+            <span class="font-display font-bold text-zinc-950 text-sm block leading-tight">Wind Banner</span>
+            <span class="font-mono text-xs font-bold text-brand-600 tabular-nums">R$ 145,00+</span>
           </button>
         </div>
       </div>
@@ -330,7 +330,7 @@
           <h2 id="sectionTitle" class="section-heading font-display font-extrabold text-zinc-950">Catálogo de Impressos</h2>
         </div>
         <span id="productCount" aria-live="polite" class="text-[11px] sm:text-xs font-semibold text-zinc-500 tabular-nums shrink-0 pb-0.5">
-          8 produtos
+          12 produtos
         </span>
       </div>
 
@@ -344,29 +344,29 @@
           <i data-lucide="credit-card" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>Cartões</span>
         </button>
-        <button type="button" class="cat-chip" aria-pressed="false" data-cat="panfletos" onclick="app.filterCategory('panfletos', this)">
-          <i data-lucide="file-text" class="w-3.5 h-3.5" aria-hidden="true"></i>
-          <span>Panfletos</span>
-        </button>
         <button type="button" class="cat-chip" aria-pressed="false" data-cat="adesivos" onclick="app.filterCategory('adesivos', this)">
           <i data-lucide="sticker" class="w-3.5 h-3.5" aria-hidden="true"></i>
-          <span>Adesivos</span>
+          <span>Adesivos & Tags</span>
         </button>
         <button type="button" class="cat-chip" aria-pressed="false" data-cat="banners" onclick="app.filterCategory('banners', this)">
           <i data-lucide="flag" class="w-3.5 h-3.5" aria-hidden="true"></i>
-          <span>Banners</span>
+          <span>Banners & Wind</span>
+        </button>
+        <button type="button" class="cat-chip" aria-pressed="false" data-cat="panfletos" onclick="app.filterCategory('panfletos', this)">
+          <i data-lucide="file-text" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Panfletos</span>
         </button>
         <button type="button" class="cat-chip" aria-pressed="false" data-cat="corporativo" onclick="app.filterCategory('corporativo', this)">
           <i data-lucide="briefcase" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>Corporativo</span>
         </button>
+        <button type="button" class="cat-chip" aria-pressed="false" data-cat="brindes" onclick="app.filterCategory('brindes', this)">
+          <i data-lucide="gift" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Ímãs & Brindes</span>
+        </button>
         <button type="button" class="cat-chip" aria-pressed="false" data-cat="restaurantes" onclick="app.filterCategory('restaurantes', this)">
           <i data-lucide="utensils" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>Cardápios</span>
-        </button>
-        <button type="button" class="cat-chip" aria-pressed="false" data-cat="brindes" onclick="app.filterCategory('brindes', this)">
-          <i data-lucide="gift" class="w-3.5 h-3.5" aria-hidden="true"></i>
-          <span>Brindes</span>
         </button>
       </div>
     </div>
@@ -900,7 +900,7 @@
   </dialog>
 
   <!-- SCRIPTS -->
-  <script src="js/storage.js?v=3.1"></script>
+  <script src="js/storage.js?v=3.2"></script>
   <script src="js/app.js?v=3.1"></script>
 </body>
 </html>

@@ -44,7 +44,9 @@ const DEFAULT_CONFIG = {
   }
 };
 
-// Catálogo Inicial de Produtos com Simulador de Preços Realista
+const CATALOG_VERSION = 'v4-futuraim';
+
+// Catálogo v4 Calibrado p/ Revenda FuturaIM (12 Produtos Mais Viáveis — Margem Saudável & Giro Rápido)
 const DEFAULT_PRODUCTS = [
   {
     id: "cartao-visita",
@@ -53,37 +55,146 @@ const DEFAULT_PRODUCTS = [
     categoryLabel: "Cartões de Visita",
     badge: "Mais Vendido",
     badgeType: "hot",
-    description: "A porta de entrada do seu negócio. Impressão offset de altíssima definição com opções de verniz localizado e toque aveludado.",
-    basePrice: 65.00,
+    description: "Couché 300g de alta definição com opções de laminação fosca aveludada e verniz localizado de alto destaque.",
+    basePrice: 75.00,
     unit: "unidades",
-    turnaround: "2 a 3 dias úteis",
+    turnaround: "3 a 4 dias úteis",
     sizes: [
       { id: "padrao", label: "Padrão (9x5 cm)", multiplier: 1.0 }
     ],
     quantities: [
-      { qty: 250, price: 65.00, label: "250 un" },
-      { qty: 500, price: 85.00, label: "500 un" },
-      { qty: 1000, price: 110.00, label: "1.000 un (Recomendado)", popular: true },
-      { qty: 2500, price: 215.00, label: "2.500 un" },
-      { qty: 5000, price: 380.00, label: "5.000 un" }
+      { qty: 250, price: 75.00, label: "250 un" },
+      { qty: 500, price: 98.00, label: "500 un" },
+      { qty: 1000, price: 135.00, label: "1.000 un (Recomendado)", popular: true },
+      { qty: 2500, price: 255.00, label: "2.500 un" },
+      { qty: 5000, price: 440.00, label: "5.000 un" }
     ],
     papers: [
       { id: "couche-300", label: "Couché 300g (Encorpado / Padrão)", priceAdd: 0 },
-      { id: "couche-250", label: "Couché 250g (Mais Leve / Econômico)", priceAdd: -10 },
-      { id: "reciclato-240", label: "Reciclato 240g (Ecológico Sustentável)", priceAdd: 15 },
-      { id: "kraft-300", label: "Kraft 300g (Rústico & Vintage)", priceAdd: 20 }
+      { id: "couche-250", label: "Couché 250g (Econômico)", priceAdd: -10 },
+      { id: "reciclato-240", label: "Reciclato 240g (Ecológico)", priceAdd: 18 },
+      { id: "supremo-300", label: "Supremo 300g (Verso p/ Escrever)", priceAdd: 22 }
     ],
     finishes: [
       { id: "verniz-total", label: "Brilho UV Total Frente (Clássico)", multiplier: 1.0 },
-      { id: "lam-fosca-verniz-local", label: "Laminação Fosca + Verniz Localizado Frente e Verso (Luxo)", multiplier: 1.45 },
-      { id: "lam-fosca-total", label: "Laminação Fosca Total Frente e Verso", multiplier: 1.25 },
-      { id: "sem-verniz", label: "Fosco / Sem Aplicação de Verniz", multiplier: 0.95 }
+      { id: "lam-fosca-verniz-local", label: "Laminação Fosca + Verniz Localizado Frente e Verso (Luxo)", multiplier: 1.4 },
+      { id: "lam-fosca-total", label: "Laminação Fosca Total Frente e Verso", multiplier: 1.22 },
+      { id: "sem-verniz", label: "Fosco / Sem Verniz", multiplier: 0.95 }
     ],
     extras: [
-      { id: "cantos-arredondados", label: "4 Cantos Arredondados", priceFixed: 15.00 }
+      { id: "cantos-arredondados", label: "4 Cantos Arredondados", priceFixed: 18.00 }
     ],
     icon: "credit-card",
     image: "img/produtos/cartao-visita.jpg"
+  },
+  {
+    id: "adesivo-vinil",
+    name: "Adesivos & Rótulos Personalizados",
+    category: "adesivos",
+    categoryLabel: "Adesivos & Tags",
+    badge: "À Prova D'água",
+    badgeType: "accent",
+    description: "Rótulos e lacres em vinil ou papel adesivo cortados no formato exato da sua marca. Resistentes à geladeira e umidade.",
+    basePrice: 55.00,
+    unit: "unidades",
+    turnaround: "2 a 3 dias úteis",
+    sizes: [
+      { id: "3x3", label: "3x3 cm (Lacres / Pequeno)", multiplier: 0.85 },
+      { id: "4x4", label: "4x4 cm (Padrão Rótulos)", multiplier: 1.0, popular: true },
+      { id: "5x5", label: "5x5 cm (Médio Destacado)", multiplier: 1.28 },
+      { id: "7x7", label: "7x7 cm (Grande)", multiplier: 1.75 }
+    ],
+    quantities: [
+      { qty: 100, price: 55.00, label: "100 un" },
+      { qty: 250, price: 95.00, label: "250 un" },
+      { qty: 500, price: 155.00, label: "500 un", popular: true },
+      { qty: 1000, price: 245.00, label: "1.000 un" },
+      { qty: 2000, price: 430.00, label: "2.000 un" }
+    ],
+    papers: [
+      { id: "vinil-brilho", label: "Vinil Branco Brilho (Impermeável)", priceAdd: 0 },
+      { id: "vinil-fosco", label: "Vinil Branco Fosco (Sofisticado)", priceAdd: 8 },
+      { id: "vinil-transparente", label: "Vinil Transparente Cristal", priceAdd: 18 },
+      { id: "papel-adesivo", label: "Papel Couché Adesivo (Econômico)", priceAdd: -12 }
+    ],
+    finishes: [
+      { id: "meio-corte-reto", label: "Meio Corte Reto (Redondo ou Quadrado)", multiplier: 1.0 },
+      { id: "corte-especial", label: "Corte Especial no Contorno da Arte", multiplier: 1.2 }
+    ],
+    extras: [],
+    icon: "tag",
+    image: "img/produtos/adesivo-vinil.jpg"
+  },
+  {
+    id: "tags-ecommerce",
+    name: "Tags & Cartões de Agradecimento",
+    category: "adesivos",
+    categoryLabel: "Adesivos & Tags",
+    badge: "Kit Loja",
+    badgeType: "hot",
+    description: "Tags com furo para roupas e embalagens ou cartões de agradecimento para valorizar cada entrega da sua loja.",
+    basePrice: 85.00,
+    unit: "unidades",
+    turnaround: "3 a 4 dias úteis",
+    sizes: [
+      { id: "tag-5x9", label: "Tag 5x9 cm (Com Furo Padrão)", multiplier: 1.0, popular: true },
+      { id: "cartao-9x10", label: "Cartão Agradecimento 9x10 cm", multiplier: 1.15 },
+      { id: "cartao-10x14", label: "Cartão Agradecimento 10x14 cm", multiplier: 1.35 }
+    ],
+    quantities: [
+      { qty: 250, price: 85.00, label: "250 un" },
+      { qty: 500, price: 125.00, label: "500 un", popular: true },
+      { qty: 1000, price: 185.00, label: "1.000 un" },
+      { qty: 2000, price: 320.00, label: "2.000 un" }
+    ],
+    papers: [
+      { id: "couche-300", label: "Couché 300g Encorpado", priceAdd: 0 },
+      { id: "couche-250", label: "Couché 250g (Econômico)", priceAdd: -8 },
+      { id: "kraft-300", label: "Papel Kraft 300g (Artesanal)", priceAdd: 20 }
+    ],
+    finishes: [
+      { id: "4x4-furo", label: "Impressão Frente e Verso (4x4) + Furo", multiplier: 1.0 },
+      { id: "lam-fosca", label: "Laminação Fosca Frente e Verso (Premium)", multiplier: 1.25 },
+      { id: "verniz-local", label: "Laminação Fosca + Verniz Localizado", multiplier: 1.42 }
+    ],
+    extras: [
+      { id: "corte-canto", label: "Cantos Chanfrados / Especiais", priceFixed: 15.00 }
+    ],
+    icon: "bookmark",
+    image: "img/produtos/tags-ecommerce.jpg"
+  },
+  {
+    id: "wind-banner",
+    name: "Wind Banner Completo (Pena / Gota)",
+    category: "banners",
+    categoryLabel: "Banners & Wind",
+    badge: "Destaque na Rua",
+    badgeType: "hot",
+    description: "Bandeira dupla face em tecido leve que gira com o vento e chama atenção na calçada. Pronto para montar sem instalação.",
+    basePrice: 145.00,
+    unit: "unidade",
+    turnaround: "4 a 6 dias úteis",
+    sizes: [
+      { id: "2m", label: "Tamanho M — 2,0 metros (Ideal Calçada)", multiplier: 1.0, fixedPrice: 255.00, popular: true },
+      { id: "2.5m", label: "Tamanho G — 2,5 metros (Alto Impacto)", multiplier: 1.0, fixedPrice: 295.00 },
+      { id: "3m", label: "Tamanho GG — 3,0 metros (Eventos / Postos)", multiplier: 1.0, fixedPrice: 345.00 }
+    ],
+    quantities: [
+      { qty: 1, price: 255.00, label: "1 unidade", popular: true },
+      { qty: 2, price: 475.00, label: "2 unidades (Combo)" },
+      { qty: 4, price: 890.00, label: "4 unidades (Empresarial)" }
+    ],
+    papers: [
+      { id: "kit-completo", label: "Kit Completo (Tecido Dupla Face + Haste + Base)", priceAdd: 0 },
+      { id: "so-tecido", label: "Somente o Tecido Personalizado (Reposição)", priceAdd: -110 }
+    ],
+    finishes: [
+      { id: "modelo-pena", label: "Formato Pena / Faca (Mais Procurado)", multiplier: 1.0 },
+      { id: "modelo-gota", label: "Formato Gota / Vela", multiplier: 1.0 }
+    ],
+    extras: [],
+    icon: "wind",
+    image: "img/produtos/wind-banner.jpg"
   },
   {
     id: "panfleto-flyer",
@@ -92,102 +203,98 @@ const DEFAULT_PRODUCTS = [
     categoryLabel: "Panfletos & Flyers",
     badge: "Alta Conversão",
     badgeType: "hot",
-    description: "Perfeito para divulgação em massa, lançamentos de cardápios, inaugurações e promoções locais com cores vibrantes.",
-    basePrice: 95.00,
+    description: "Divulgação em massa para inaugurações, ofertas, delivery e eventos com cores vivas em papel Couché.",
+    basePrice: 110.00,
     unit: "unidades",
     turnaround: "3 a 4 dias úteis",
     sizes: [
-      { id: "10x14", label: "10x14 cm (1/4 A4 - Mais Usado)", multiplier: 1.0 },
-      { id: "14x20", label: "14x20 cm (1/2 A4 - Tamanho Médio)", multiplier: 1.65 },
-      { id: "20x28", label: "20x28 cm (Formato A4 Grande)", multiplier: 2.4 }
+      { id: "10x14", label: "10x14 cm (1/4 A4 - Mais Usado)", multiplier: 1.0, popular: true },
+      { id: "14x20", label: "14x20 cm (1/2 A4 - Médio)", multiplier: 1.6 },
+      { id: "20x28", label: "20x28 cm (Formato A4 Grande)", multiplier: 2.3 }
     ],
     quantities: [
-      { qty: 500, price: 95.00, label: "500 un" },
-      { qty: 1000, price: 135.00, label: "1.000 un", popular: true },
-      { qty: 2500, price: 245.00, label: "2.500 un" },
-      { qty: 5000, price: 420.00, label: "5.000 un (Melhor Custo/Un)" },
-      { qty: 10000, price: 780.00, label: "10.000 un" }
+      { qty: 500, price: 110.00, label: "500 un" },
+      { qty: 1000, price: 145.00, label: "1.000 un", popular: true },
+      { qty: 2500, price: 265.00, label: "2.500 un" },
+      { qty: 5000, price: 445.00, label: "5.000 un (Melhor Custo/Un)" },
+      { qty: 10000, price: 820.00, label: "10.000 un" }
     ],
     papers: [
-      { id: "couche-90", label: "Couché 90g (Econômico p/ Distribuição)", priceAdd: 0 },
-      { id: "couche-115", label: "Couché 115g (Padrão de Qualidade)", priceAdd: 20 },
-      { id: "couche-150", label: "Couché 150g (Mais Firme & Resistente)", priceAdd: 45 }
+      { id: "couche-90", label: "Couché 90g (Econômico p/ Panfletagem)", priceAdd: 0 },
+      { id: "couche-115", label: "Couché 115g (Padrão de Qualidade)", priceAdd: 22 },
+      { id: "couche-150", label: "Couché 150g (Mais Firme)", priceAdd: 48 }
     ],
     finishes: [
       { id: "4x0", label: "Impressão Só Frente (4x0)", multiplier: 1.0 },
-      { id: "4x4", label: "Impressão Frente e Verso Colorido (4x4)", multiplier: 1.35 }
+      { id: "4x4", label: "Impressão Frente e Verso Colorido (4x4)", multiplier: 1.3 }
     ],
     extras: [],
     icon: "file-text",
     image: "img/produtos/panfleto-flyer.jpg"
   },
   {
-    id: "adesivo-vinil",
-    name: "Adesivos & Rótulos em Vinil",
-    category: "adesivos",
-    categoryLabel: "Adesivos & Rótulos",
-    badge: "À Prova D'água",
+    id: "ima-geladeira",
+    name: "Ímãs de Geladeira & Calendários",
+    category: "brindes",
+    categoryLabel: "Ímãs & Brindes",
+    badge: "Lembrança Diária",
     badgeType: "accent",
-    description: "Adesivos cortados eletronicamente no formato exato da sua logomarca ou embalagem. Suportam geladeira, água e calor.",
-    basePrice: 48.00,
+    description: "Mantenha seu WhatsApp visível todos os dias na casa do cliente. Perfeito para delivery, gás, água, farmácias e brindes.",
+    basePrice: 125.00,
     unit: "unidades",
-    turnaround: "2 dias úteis",
+    turnaround: "4 a 5 dias úteis",
     sizes: [
-      { id: "3x3", label: "3x3 cm (Pequeno / Lacres)", multiplier: 0.8 },
-      { id: "4x4", label: "4x4 cm (Padrão Rótulos)", multiplier: 1.0 },
-      { id: "5x5", label: "5x5 cm (Médio Destacado)", multiplier: 1.3 },
-      { id: "7x7", label: "7x7 cm (Grande)", multiplier: 1.8 }
+      { id: "4x5", label: "4x5 cm (Padrão Delivery / Comércio)", multiplier: 1.0, popular: true },
+      { id: "5x5", label: "5x5 cm (Com Mini Calendário)", multiplier: 1.25 },
+      { id: "5x9", label: "5x9 cm (Cartão Magnético Grande)", multiplier: 1.45 }
     ],
     quantities: [
-      { qty: 100, price: 48.00, label: "100 un" },
-      { qty: 250, price: 85.00, label: "250 un" },
-      { qty: 500, price: 140.00, label: "500 un", popular: true },
-      { qty: 1000, price: 230.00, label: "1.000 un" },
-      { qty: 2000, price: 410.00, label: "2.000 un" }
+      { qty: 250, price: 125.00, label: "250 un" },
+      { qty: 500, price: 195.00, label: "500 un", popular: true },
+      { qty: 1000, price: 320.00, label: "1.000 un" },
+      { qty: 2500, price: 690.00, label: "2.500 un" }
     ],
     papers: [
-      { id: "vinil-brilho", label: "Vinil Branco Brilho (Impermeável)", priceAdd: 0 },
-      { id: "vinil-fosco", label: "Vinil Branco Fosco (Toque Sofisticado)", priceAdd: 5 },
-      { id: "vinil-transparente", label: "Vinil Transparente Cristal", priceAdd: 15 },
-      { id: "papel-adesivo", label: "Papel Adesivo Fotográfico (Econômico)", priceAdd: -10 }
+      { id: "manta-total", label: "Manta Magnética Total + UV Brilho", priceAdd: 0 },
+      { id: "manta-calendario", label: "Ímã + Bloco Mini Calendário Anual", priceAdd: 45 }
     ],
     finishes: [
-      { id: "meio-corte-reto", label: "Meio Corte Reto (Quadrado ou Redondo)", multiplier: 1.0 },
-      { id: "corte-especial", label: "Corte Especial Personalizado no Contorno", multiplier: 1.2 }
+      { id: "corte-reto", label: "Corte Reto Padrão", multiplier: 1.0 },
+      { id: "corte-especial", label: "Corte Especial / Cantos Arredondados", multiplier: 1.15 }
     ],
     extras: [],
-    icon: "tag",
-    image: "img/produtos/adesivo-vinil.jpg"
+    icon: "magnet",
+    image: "img/produtos/ima-geladeira.jpg"
   },
   {
     id: "banner-lona",
     name: "Banners & Lonas em Alta Resolução",
     category: "banners",
-    categoryLabel: "Banners & Lonas",
-    badge: "Pronto para Pendurar",
+    categoryLabel: "Banners & Wind",
+    badge: "Pronto p/ Pendurar",
     badgeType: "accent",
-    description: "Lona 440g anti-reflexo com impressão digital fotográfica e acabamento completo com madeira, ponteiras e cordinha.",
-    basePrice: 55.00,
+    description: "Lona 440g resistente com impressão fotográfica e acabamento em madeira, ponteiras e corda ou ilhós metálico.",
+    basePrice: 65.00,
     unit: "unidade",
-    turnaround: "1 a 2 dias úteis",
+    turnaround: "2 a 3 dias úteis",
     sizes: [
-      { id: "60x90", label: "60 x 90 cm (Pequeno / Vitrine)", multiplier: 1.0, fixedPrice: 55.00 },
-      { id: "80x120", label: "80 x 120 cm (Médio - Mais Vendido)", multiplier: 1.0, fixedPrice: 85.00, popular: true },
-      { id: "100x150", label: "100 x 150 cm (Grande Destaque)", multiplier: 1.0, fixedPrice: 135.00 },
-      { id: "200x100", label: "200 x 100 cm (Faixa Horizontal)", multiplier: 1.0, fixedPrice: 175.00 }
+      { id: "60x90", label: "60 x 90 cm (Vitrine / Compacto)", multiplier: 1.0, fixedPrice: 65.00 },
+      { id: "80x120", label: "80 x 120 cm (Médio - Mais Vendido)", multiplier: 1.0, fixedPrice: 95.00, popular: true },
+      { id: "100x150", label: "100 x 150 cm (Grande Destaque)", multiplier: 1.0, fixedPrice: 145.00 },
+      { id: "200x100", label: "200 x 100 cm (Faixa Horizontal)", multiplier: 1.0, fixedPrice: 185.00 }
     ],
     quantities: [
-      { qty: 1, price: 55.00, label: "1 unidade" },
-      { qty: 2, price: 100.00, label: "2 unidades (Desc. 10%)" },
-      { qty: 5, price: 235.00, label: "5 unidades" }
+      { qty: 1, price: 65.00, label: "1 unidade", popular: true },
+      { qty: 2, price: 118.00, label: "2 unidades (Desc. 10%)" },
+      { qty: 5, price: 275.00, label: "5 unidades" }
     ],
     papers: [
-      { id: "lona-440-fosca", label: "Lona 440g Fosca (Não reflete luz/flash)", priceAdd: 0 },
-      { id: "lona-440-brilho", label: "Lona 440g Brilho (Cores mais intensas)", priceAdd: 0 }
+      { id: "lona-440-fosca", label: "Lona 440g Fosca (Anti-reflexo)", priceAdd: 0 },
+      { id: "lona-440-brilho", label: "Lona 440g Brilho (Cores intensas)", priceAdd: 0 }
     ],
     finishes: [
       { id: "madeira-corda", label: "Bastão de Madeira + Ponteira + Corda", multiplier: 1.0 },
-      { id: "ilhos-toda-volta", label: "Ilhós Metálico em Toda Volta (p/ Amarrar)", multiplier: 1.05 },
+      { id: "ilhos-toda-volta", label: "Ilhós Metálico em Toda Volta", multiplier: 1.05 },
       { id: "apenas-refile", label: "Apenas Refilado (Sem Bastão)", multiplier: 0.9 }
     ],
     extras: [],
@@ -196,31 +303,31 @@ const DEFAULT_PRODUCTS = [
   },
   {
     id: "talao-recibo",
-    name: "Blocos de Pedido, Recibos & Receituários",
+    name: "Blocos, Receituários & Talões",
     category: "corporativo",
-    categoryLabel: "Material Corporativo",
-    badge: "Numeração Inclusa",
+    categoryLabel: "Corporativo",
+    badge: "Uso Diário B2B",
     badgeType: "neutral",
-    description: "Blocos de anotações, pedidos, receituários médicos e comandas com picote destacável e opção de vias autocopiativas.",
-    basePrice: 75.00,
+    description: "Blocos de pedido, comandas, recibos e receituários médicos em sulfite ou 2 vias autocopiativas com numeração.",
+    basePrice: 95.00,
     unit: "blocos (50 folhas cada)",
-    turnaround: "3 a 4 dias úteis",
+    turnaround: "3 a 5 dias úteis",
     sizes: [
-      { id: "14x20", label: "14x20 cm (1/2 Folha A4 - Tradicional)", multiplier: 1.0 },
-      { id: "10x14", label: "10x14 cm (1/4 Folha A4 - Compacto)", multiplier: 0.75 }
+      { id: "14x20", label: "14x20 cm (1/2 Folha A4 - Tradicional)", multiplier: 1.0, popular: true },
+      { id: "10x14", label: "10x14 cm (1/4 Folha A4 - Comanda)", multiplier: 0.8 }
     ],
     quantities: [
-      { qty: 5, price: 75.00, label: "5 blocos (250 folhas)" },
-      { qty: 10, price: 125.00, label: "10 blocos (500 folhas)", popular: true },
-      { qty: 20, price: 220.00, label: "20 blocos (1.000 folhas)" },
-      { qty: 50, price: 460.00, label: "50 blocos (2.500 folhas)" }
+      { qty: 5, price: 95.00, label: "5 blocos (250 folhas)" },
+      { qty: 10, price: 145.00, label: "10 blocos (500 folhas)", popular: true },
+      { qty: 20, price: 245.00, label: "20 blocos (1.000 folhas)" },
+      { qty: 50, price: 495.00, label: "50 blocos (2.500 folhas)" }
     ],
     papers: [
-      { id: "sulfite-75", label: "1 Via - Sulfite Branco 75g", priceAdd: 0 },
-      { id: "autocopiativo-2vias", label: "2 Vias Autocopiativas (Branco/Amarelo - Não precisa carbono)", priceAdd: 35 }
+      { id: "sulfite-75", label: "1 Via - Sulfite Branco 75g / 90g", priceAdd: 0 },
+      { id: "autocopiativo-2vias", label: "2 Vias Autocopiativas (Branco + Amarelo)", priceAdd: 45 }
     ],
     finishes: [
-      { id: "blocagem-cola", label: "Blocagem com Cola Vermelha no Topo", multiplier: 1.0 },
+      { id: "blocagem-cola", label: "Blocagem com Cola no Topo", multiplier: 1.0 },
       { id: "grampo-picote", label: "Grampo + Picote Destacável + Numeração", multiplier: 1.2 }
     ],
     extras: [],
@@ -231,57 +338,91 @@ const DEFAULT_PRODUCTS = [
     id: "pasta-personalizada",
     name: "Pastas com Bolsa ou Orelha",
     category: "corporativo",
-    categoryLabel: "Material Corporativo",
-    badge: "Elegância Máxima",
+    categoryLabel: "Corporativo",
+    badge: "Alto Padrão",
     badgeType: "accent",
-    description: "Pastas corporativas com encaixe para cartão de visita. Ideal para escritórios, contratos, propostas e apresentações de alto padrão.",
-    basePrice: 390.00,
+    description: "Pastas A4 em Couché 300g com encaixe para cartão de visita. Ideal para contratos, propostas, clínicas e escritórios.",
+    basePrice: 420.00,
     unit: "unidades",
     turnaround: "4 a 6 dias úteis",
     sizes: [
       { id: "a4-aberta", label: "Formato Padrão A4 (31x45 cm aberta)", multiplier: 1.0 }
     ],
     quantities: [
-      { qty: 100, price: 390.00, label: "100 un" },
-      { qty: 250, price: 590.00, label: "250 un", popular: true },
-      { qty: 500, price: 890.00, label: "500 un" },
-      { qty: 1000, price: 1480.00, label: "1.000 un" }
+      { qty: 100, price: 420.00, label: "100 un" },
+      { qty: 250, price: 620.00, label: "250 un", popular: true },
+      { qty: 500, price: 940.00, label: "500 un" },
+      { qty: 1000, price: 1560.00, label: "1.000 un" }
     ],
     papers: [
       { id: "couche-300", label: "Couché 300g Extra Firme", priceAdd: 0 }
     ],
     finishes: [
-      { id: "bolsa-colada", label: "Bolsa Colada c/ Encaixe de Cartão + Laminação Fosca", multiplier: 1.0 },
-      { id: "bolsa-verniz-local", label: "Bolsa Colada + Laminação Fosca + Verniz Localizado", multiplier: 1.35 }
+      { id: "bolsa-colada", label: "Bolsa Colada + Laminação Fosca", multiplier: 1.0 },
+      { id: "bolsa-verniz-local", label: "Bolsa Colada + Laminação Fosca + Verniz Localizado", multiplier: 1.32 }
     ],
     extras: [],
     icon: "folder",
     image: "img/produtos/pasta-personalizada.jpg"
   },
   {
+    id: "cracha-pvc",
+    name: "Crachás em PVC com Cordão",
+    category: "corporativo",
+    categoryLabel: "Corporativo",
+    badge: "Desde 1 un",
+    badgeType: "neutral",
+    description: "Crachás rígidos em PVC 0,76mm cristal com impressão frente e verso, furo oblongo e dados variáveis por funcionário.",
+    basePrice: 28.00,
+    unit: "unidades",
+    turnaround: "2 a 4 dias úteis",
+    sizes: [
+      { id: "cr80", label: "Padrão CR80 (5,4 x 8,6 cm Vertical)", multiplier: 1.0 }
+    ],
+    quantities: [
+      { qty: 1, price: 28.00, label: "1 unidade" },
+      { qty: 5, price: 115.00, label: "5 unidades" },
+      { qty: 10, price: 195.00, label: "10 unidades", popular: true },
+      { qty: 25, price: 410.00, label: "25 unidades" },
+      { qty: 50, price: 740.00, label: "50 unidades" }
+    ],
+    papers: [
+      { id: "pvc-076", label: "PVC Rígido 0,76mm (Padrão Cartão Banco)", priceAdd: 0 }
+    ],
+    finishes: [
+      { id: "furo-cordao-liso", label: "Furo Oblongo + Cordão Liso c/ Jacaré", multiplier: 1.0 },
+      { id: "furo-cordao-pers", label: "Furo Oblongo + Cordão Personalizado", multiplier: 1.28 }
+    ],
+    extras: [
+      { id: "porta-cracha", label: "Protetor Rígido Transparente", priceFixed: 4.00 }
+    ],
+    icon: "id-card",
+    image: "img/produtos/cracha-pvc.jpg"
+  },
+  {
     id: "cardapio-plastificado",
     name: "Cardápios Plastificados & Laváveis",
     category: "restaurantes",
-    categoryLabel: "Restaurantes & Bares",
+    categoryLabel: "Restaurantes",
     badge: "Higienizável",
     badgeType: "accent",
-    description: "Cardápios resistentes com borda selada à prova de gordura e líquidos. Alta durabilidade para restaurantes, bares e cafeterias.",
-    basePrice: 95.00,
+    description: "Cardápios resistentes à prova de gordura e líquidos com bordas seladas. Alta durabilidade para bares e restaurantes.",
+    basePrice: 105.00,
     unit: "unidades",
-    turnaround: "2 a 3 dias úteis",
+    turnaround: "2 a 4 dias úteis",
     sizes: [
-      { id: "a4-avulso", label: "Folha A4 Avulsa (Frente e Verso)", multiplier: 1.0 },
-      { id: "a4-dobra", label: "Folha A3 Dobrada ao Meio (4 Páginas)", multiplier: 1.8 }
+      { id: "a4-avulso", label: "Folha A4 Avulsa (Frente e Verso)", multiplier: 1.0, popular: true },
+      { id: "a4-dobra", label: "Folha A3 Dobrada ao Meio (4 Páginas)", multiplier: 1.75 }
     ],
     quantities: [
-      { qty: 10, price: 95.00, label: "10 un" },
-      { qty: 25, price: 190.00, label: "25 un", popular: true },
-      { qty: 50, price: 340.00, label: "50 un" },
-      { qty: 100, price: 580.00, label: "100 un" }
+      { qty: 10, price: 105.00, label: "10 un" },
+      { qty: 25, price: 210.00, label: "25 un", popular: true },
+      { qty: 50, price: 370.00, label: "50 un" },
+      { qty: 100, price: 620.00, label: "100 un" }
     ],
     papers: [
-      { id: "couche-300-polaseal", label: "Couché 300g com Plastificação Rígida Polaseal 0,05", priceAdd: 0 },
-      { id: "pvc-lavavel", label: "PVC Rígido 0,3mm Lavável Imersível", priceAdd: 30 }
+      { id: "couche-300-polaseal", label: "Couché 300g com Plastificação Rígida", priceAdd: 0 },
+      { id: "pvc-lavavel", label: "PVC Rígido 0,3mm Lavável Imersível", priceAdd: 35 }
     ],
     finishes: [
       { id: "cantos-arredondados", label: "Bordas Seladas com Cantos Arredondados", multiplier: 1.0 }
@@ -294,32 +435,32 @@ const DEFAULT_PRODUCTS = [
     id: "caneca-personalizada",
     name: "Canecas de Porcelana Personalizadas",
     category: "brindes",
-    categoryLabel: "Brindes & Presentes",
+    categoryLabel: "Ímãs & Brindes",
     badge: "Classe AAA",
     badgeType: "hot",
-    description: "Caneca cerâmica resinada de 325ml com estampa fotográfica que não desbota no micro-ondas e lava-louças.",
-    basePrice: 38.00,
+    description: "Caneca cerâmica resinada de 325ml com estampa fotográfica 360º resistente a micro-ondas e uso diário.",
+    basePrice: 42.00,
     unit: "unidades",
-    turnaround: "1 a 2 dias úteis",
+    turnaround: "2 a 3 dias úteis",
     sizes: [
       { id: "325ml", label: "Tamanho Tradicional (325ml)", multiplier: 1.0 }
     ],
     quantities: [
-      { qty: 1, price: 38.00, label: "1 unidade" },
-      { qty: 5, price: 165.00, label: "5 unidades" },
-      { qty: 10, price: 290.00, label: "10 unidades", popular: true },
-      { qty: 25, price: 625.00, label: "25 unidades" },
-      { qty: 50, price: 1150.00, label: "50 unidades (R$ 23/un)" }
+      { qty: 1, price: 42.00, label: "1 unidade" },
+      { qty: 5, price: 185.00, label: "5 unidades" },
+      { qty: 10, price: 320.00, label: "10 unidades", popular: true },
+      { qty: 25, price: 690.00, label: "25 unidades" },
+      { qty: 50, price: 1250.00, label: "50 unidades" }
     ],
     papers: [
       { id: "porcelana-branca", label: "Porcelana Branca Tradicional", priceAdd: 0 },
       { id: "alca-colorida", label: "Porcelana c/ Alça e Interior Colorido", priceAdd: 6 }
     ],
     finishes: [
-      { id: "sublimacao-hd", label: "Estampa Fotográfica 360º de Alta Definição", multiplier: 1.0 }
+      { id: "sublimacao-hd", label: "Estampa Fotográfica 360º Alta Definição", multiplier: 1.0 }
     ],
     extras: [
-      { id: "caixinha-presente", label: "Caixinha Individual de Presente", priceFixed: 4.50 }
+      { id: "caixinha-presente", label: "Caixinha Individual de Presente", priceFixed: 5.00 }
     ],
     icon: "gift",
     image: "img/produtos/caneca-personalizada.jpg"
@@ -570,22 +711,15 @@ class StorageManager {
       }
     }
 
-    if (!localStorage.getItem(STORAGE_KEYS.PRODUCTS)) {
-      this.saveProducts(DEFAULT_PRODUCTS);
-    } else {
-      let storedProducts = this.getProducts();
-      let updated = false;
-      storedProducts = storedProducts.map(p => {
-        const match = DEFAULT_PRODUCTS.find(dp => dp.id === p.id || (dp.id === 'talao-recibo' && p.id === 'talão-recibo'));
-        if (match && (p.image.includes('unsplash.com') || p.id === 'talão-recibo' || p.categoryLabel === 'Banners & Fachadas')) {
-          updated = true;
-          return { ...p, id: match.id, image: match.image, categoryLabel: match.categoryLabel };
-        }
-        return p;
-      });
-      if (updated) {
-        this.saveProducts(storedProducts);
-      }
+    if (!localStorage.getItem(STORAGE_KEYS.PRODUCTS) || localStorage.getItem('suldesign_catalog_version') !== CATALOG_VERSION) {
+      // Atualiza para o catálogo v4 FuturaIM preservando eventuais produtos customizados criados no admin
+      let existing = [];
+      try {
+        existing = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS) || '[]');
+      } catch (e) { existing = []; }
+      const customAdded = existing.filter(p => p.id && p.id.startsWith('prod-'));
+      this.saveProducts([...DEFAULT_PRODUCTS, ...customAdded]);
+      localStorage.setItem('suldesign_catalog_version', CATALOG_VERSION);
     }
     if (!localStorage.getItem(STORAGE_KEYS.ORDERS)) {
       // Pré-calcula a repartição dos pedidos iniciais
